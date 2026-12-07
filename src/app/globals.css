@@ -57,6 +57,13 @@ body {
   overflow-x: clip;
 }
 
+/* Room for the fixed mobile bottom nav so it never covers page content. */
+@media (max-width: 1023.98px) {
+  body {
+    padding-bottom: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}
+
 ::selection {
   background: var(--ink);
   color: var(--paper);

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { AccountProvider } from "@/hooks/useAccount";
 import { CartProvider } from "@/hooks/useCart";
+import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
@@ -29,7 +30,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en-NG">
       <body>
         <AccountProvider>
-          <CartProvider>{children}</CartProvider>
+          <CartProvider>
+            {children}
+            <MobileBottomNav />
+          </CartProvider>
         </AccountProvider>
       </body>
     </html>
